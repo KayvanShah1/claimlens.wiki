@@ -2,7 +2,7 @@
 
 **Grounded in Evidence.**
 
-ClaimLens is a claim-level groundedness checker for AI-generated customer-support answers. It determines whether individual assertions are supported, contradicted or unsupported by a designated reference, and flags ambiguous or invalid verification results for review. The system was built for the [Grounded or not assessment](https://github.com/KayvanShah1/claimlens/blob/main/docs/brief.md).
+ClaimLens is a claim-level groundedness checker for AI-generated customer-support answers. It determines whether individual assertions are supported, contradicted or unsupported by a designated reference, and flags ambiguous or invalid verification results for review. 
 
 A standalone text reference is sufficient to run the checker. An indexed collection of IKEA US customer-service pages extends the exercise to realistic policies, without changing the document-grounded verification objective.
 
