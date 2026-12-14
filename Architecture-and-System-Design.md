@@ -13,8 +13,9 @@ flowchart TB
     end
     subgraph RUN["Runtime checker"]
         A["AI answer + optional question"] --> X["Claim extraction"]
-        R["Reference text"] --> D["Direct evidence"]
-        ID["Document ID"] --> H["Document-scoped hybrid retrieval"]
+        R{"Required reference · choose one"}
+        R -->|Raw text| D["Direct evidence"]
+        R -->|Document ID| H["Document-scoped hybrid retrieval"]
         X --> H
         X --> V["Claim verification"]
         D --> V

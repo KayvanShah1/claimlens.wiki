@@ -39,7 +39,7 @@ A = MiniLM INT8 (`cross-encoder/nli-MiniLM2-L6-H768`); B = DeBERTa FP32 (`cross-
 
 The manual-excerpt row excludes unsupported claims without gold evidence. MiniLM missed both gift-card statements despite receiving the expected excerpt; DeBERTa still missed expiry. Switching from heading-enriched search text to original text retained MiniLM's 12/14 reviewed accuracy and lowered end-to-end MAE from 0.250 to 0.150. The countertop verdict moved from false support to unsupported, still not the expected contradiction.
 
-**Decision:** select up to two focused original sentences when local verification receives multiple candidates. One additional sentence improved the extra probes for both models, although DeBERTa lost one correct main-set prediction. Single-run timings depend on context length and initialization.
+The submission applies the same fixed top-two sentence selection to any nonempty candidate list, including a raw reference. One additional sentence improved the extra probes for both models, although DeBERTa lost one correct main-set prediction. Single-run timings depend on context length and initialization.
 
 ## 3. Groq on retrieved passages or full policies?
 
@@ -84,6 +84,6 @@ The replay rescored saved extractions. The countertop score changed from 0.2 to 
 
 ## Final selection
 
-Keep Groq as the configured hosted verifier and MiniLM INT8 as the default local model. DeBERTa FP32 did not consistently improve quality and was slower on the final IKEA comparison. No threshold was changed simply to match an example. Further work should target extraction and condition preservation before adding retrieval or model complexity. See [Detailed Evaluation Results](Detailed-Evaluation-Results) for the final 23-claim results.
+The submission retains Groq when configured and MiniLM INT8 for offline use. Local verification ranks distinct sentences by stemmed Jaccard similarity and keeps up to two, without a relative score or shared-term cutoff. Both NLI thresholds remain 0.75. This leaves room for conflicting evidence, even when the first match is exact.
 
-The comparisons are consolidated from the repository's ablation report; intermediate and unsuccessful outcomes are retained where they affect interpretation. No experiments were rerun for this Wiki.
+The [submission baseline](Detailed-Evaluation-Results#submission-baseline) includes the four standalone claims alongside the earlier sets. The [evaluation report](https://github.com/KayvanShah1/claimlens/blob/main/docs/EVALUATION.md) distinguishes the current results from the historical comparisons above.

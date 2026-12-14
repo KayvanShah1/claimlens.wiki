@@ -44,13 +44,16 @@ flowchart TB
     K --> R
     R --> T["Top-k original passages"]
     T --> G["Hosted verifier"]
-    T --> L["Local sentence selection, if multiple candidates"]
+    T --> L["Local sentence selection"]
+    A["Raw text alternative"] --> L
     L --> N["ONNX NLI"]
 ```
 
 LanceDB's native hybrid query uses both dense and lexical search and native `RRFReranker`. Reciprocal rank fusion combines rankings rather than assuming cosine and BM25 scores are directly comparable. Default `top_k` is 10. Vector search is exhaustive cosine, not HNSW. A query with an unknown document ID is rejected. Returned evidence retains the requested document's source URL, including alias lookups.
 
-For local NLI, if more than one evidence item is returned, the selector tokenizes original passage lines, skips heading-only and link-only lines, stems terms and ranks distinct sentences by intersection-over-union of terms with the claim. Up to two sentences are retained to allow potentially conflicting evidence to survive. With a single candidate, the passage is scored directly; NLI windows longer text internally. Hosted verification receives retrieved original passages instead of the local sentence reduction.
+For local NLI, the same selector handles standalone text, one retrieved chunk or several chunks. It splits each line into sentences, skips heading-only and link-only lines, and ranks distinct sentences by Jaccard similarity between sets of stemmed words. Each selected sentence keeps the source chunk ID and URL. Hosted verification receives the original candidates.
+
+MiniLM scores up to two distinct sentences, even when the first is an exact match. The second can reveal a real conflict. It can also describe a different product, as in the [standalone regression](Detailed-Evaluation-Results#submission-baseline). There is no minimum overlap or relative score cutoff for the second sentence.
 
 ## Configuration and reproducibility
 

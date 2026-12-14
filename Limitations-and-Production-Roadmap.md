@@ -9,7 +9,7 @@ ClaimLens is a technical assessment prototype. It verifies an answer relative to
 | Claim extraction | Can merge atomic restrictions or drop conditions | A correct verdict can apply to the wrong assertion; aggregate scores can hide errors |
 | Local extraction | Sentence-based baseline lacks robust contextual decomposition | Merged statements, unresolved references and omitted qualifiers |
 | Retrieval | Restricted to one supplied document and its hash | No corpus-wide or multi-document reasoning |
-| Evidence selection | Up to two focused sentences for multiple local candidates | Related clauses can be discarded or separated |
+| Evidence selection | Up to two distinct sentences for any raw or indexed reference | A second sentence may apply to a different product, or a qualifier may be lost |
 | Local NLI | Wording-sensitive, uncalibrated probabilities | False support, missed contradiction and ambiguous results |
 | Hosted verification | Provider limits, variability and citation errors | Request failures, cost, latency and need for output validation |
 | Coverage | 300 acquired pages with linked PDF text excluded | Incomplete policy coverage; HTTP success is not content integrity |
@@ -17,7 +17,7 @@ ClaimLens is a technical assessment prototype. It verifies an answer relative to
 | Evaluation | Small, development-informed single-domain dataset; no reviewed needs-review cases | No independent generalization or calibration guarantee |
 | Hardware | Default local artifact is AVX2 optimized | Other CPU architectures require compatibility checks |
 
-The two final extraction errors and additional local-verifier failures are documented in [Detailed Evaluation Results](Detailed-Evaluation-Results) and [Component Validation and Diagnostics](Component-Validation-and-Diagnostics). They should not be hidden behind the 23/23 reviewed-claim result.
+In the [submission baseline](Detailed-Evaluation-Results#submission-baseline), an exclusion for customized items caused an incorrect review flag on an unopened-item rule. The 23/23 hosted IKEA reviewed verdicts also concealed loss of the cancellation condition in two extracted claims.
 
 ## Prioritized future work (not implemented)
 

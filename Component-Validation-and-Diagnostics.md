@@ -82,6 +82,8 @@ Hosted citation validation can recover original excerpts after whitespace normal
 
 ## Regression results
 
-The saved implementation validation recorded **24 passing pytest tests** with `CLAIMLENS_RUN_MODEL_TESTS=1`, including three real ONNX examples and an indexed evidence test. Ruff lint passed, 59 files passed formatting, and `git diff --check` passed. DeepEval emitted 689 deprecation warnings and pytest-asyncio warned about its default event-loop scope. These are historical results; no new tests were run to prepare the Wiki.
+The December 14 submission run with `CLAIMLENS_RUN_MODEL_TESTS=1` and optional dependencies installed recorded **27 passed, 1 expected failure, 0 skipped**. All three assessment examples passed. The standalone regression still expects the unopened-product rule to be supported. Only the [documented scope conflict](Detailed-Evaluation-Results#submission-baseline) is marked as an expected failure. Ruff lint, formatting, the uv lockfile and installed dependencies passed their checks. DeepEval and pytest-asyncio emitted warnings.
+
+The earlier component validation recorded 24 passing tests before the raw-reference regression was added.
 
 See [Experiments and Model Selection](Experiments-and-Model-Selection) for paired comparisons and [Detailed Evaluation Results](Detailed-Evaluation-Results) for final denominators. The source was the repository's component validation report and saved-run summaries; raw local logs are not published.

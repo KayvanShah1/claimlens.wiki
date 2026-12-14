@@ -1,6 +1,16 @@
 # Detailed Evaluation Results
 
-**The hosted verifier classified 23/23 reviewed IKEA claims correctly, but its extractor produced 22 claims and made two substantive errors.** The groundedness fraction did not reveal either error. All values on this page are recorded development results, not independent production benchmarks.
+## Submission baseline
+
+On December 14, 2026 the local checker matched **27/32 reviewed verdicts (84.38%)**, with zero false supports. The first three assessment answers passed all five reviewed claims. IKEA contributed 19/23 and the standalone policy contributed 3/4.
+
+Starting from the answers, MiniLM matched 11/17 complete verdict sequences. Groundedness MAE was 0.0637 on reviewed claims and 0.1422 after extraction. The hosted rerun matched 5/5 assessment and 23/23 IKEA reviewed verdicts but omitted two post-shipment conditions during extraction. See the [submission report](https://github.com/KayvanShah1/claimlens/blob/main/docs/EVALUATION.md#submission-results) for the five local misses and reproduction instructions.
+
+The standalone example illustrates how accuracy and groundedness differ. The exact unopened-product rule scored 0.9912 for entailment. A customized-product exclusion scored 0.9316 for contradiction even though the claim never specified a customized item. Both exceeded 0.75. The conservative result was `NEEDS_REVIEW`, while the expected verdict remains `SUPPORTED`. Three of four labels were correct, but only one claim counted as supported instead of two.
+
+## Historical comparison
+
+The December 13 run below predates sentence selection for raw references. It recorded 23/23 reviewed IKEA verdicts with Groq and 22 extracted claims. The development set is small and informed implementation decisions.
 
 ## Methodology
 
@@ -135,10 +145,11 @@ From the repository root:
 uv sync --all-packages
 uv run --package evals claimlens-eval --offline
 uv run --package evals claimlens-eval --cases evals/datasets/ikea_cases.json --offline
+uv run claimlens --reference examples/policy.txt --answer-file examples/answer.txt --offline --json
 ```
 
 Configure Groq and omit `--offline` to use hosted checking. To enable optional judging, install extras (`uv sync --all-packages --all-extras`) and add `--judge`; this requires Groq even with local checking. Indexed evaluation requires the corresponding local reference snapshot and index. A fresh crawl may differ from pinned hashes. DeBERTa comparisons require its compatible FP32 ONNX model configuration rather than the default quantized MiniLM artifact.
 
 A partial diagnostic run completed only ten of thirteen cases after invalid generated citations. It is excluded from the completed-run tables; failed verdicts within completed runs are retained. The completed unjudged Groq run preceded the final per-claim citation guard, while the judged run included it. The table does not imply all rows use identical guard versions.
 
-Source evidence: the repository's historical evaluation report and reviewed case files; raw local JSON and diagnostic records remain outside the Wiki. No new model calls or tests were performed to prepare this page.
+Source evidence: the repository's historical evaluation report and reviewed case files; raw local JSON and diagnostic records remain outside the Wiki. The historical tables retain their original denominators.

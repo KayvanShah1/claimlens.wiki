@@ -21,6 +21,6 @@ A standalone text reference is sufficient to run the checker. An indexed collect
 
 ## Reading the results
 
-The recorded Groq run classified 23/23 reviewed IKEA claims correctly. That is not end-to-end accuracy: extraction merged two restrictions and lost a condition in another answer. The local MiniLM INT8 path classified 19/23 reviewed claims correctly; DeBERTa FP32 classified 18/23.
+The [submission baseline](Detailed-Evaluation-Results#submission-baseline) matched 27/32 reviewed claims with MiniLM. All three original assessment cases passed. The standalone example shows why a rule about customized products can trigger a false conflict for an unopened item. The hosted checker matched 23/23 reviewed IKEA claims but still dropped conditions during extraction.
 
-All measurements here describe saved December 2026 experiments on the development corpus, not a new evaluation or an independent production benchmark. The [repository](https://github.com/KayvanShah1/claimlens) contains installation instructions, the original assessment brief and submission-facing reports. Raw policy snapshots and diagnostic logs are not included in this Wiki.
+The [repository](https://github.com/KayvanShah1/claimlens) contains installation instructions, the original assessment brief and submission-facing reports. Raw policy snapshots and diagnostic logs are not included in this Wiki.

@@ -42,7 +42,7 @@ The configured fallback list is in [settings](https://github.com/KayvanShah1/cla
 
 The default CPU verifier is `cross-encoder/nli-MiniLM2-L6-H768` using `onnx/model_quint8_avx2.onnx`. The model, tokenizer and label mapping are downloaded on demand through Hugging Face and cached. ONNX Runtime uses the CPU execution provider. The AVX2 artifact has CPU compatibility requirements; not all hardware was tested.
 
-NLI scores a premise (reference evidence) against a hypothesis (claim) and produces entailment, contradiction and neutral probabilities. Labels are resolved from model configuration instead of assuming class order. When multiple indexed candidates are present, the local selector retains up to two focused sentences; single candidates are scored directly.
+NLI scores a premise (reference evidence) against a hypothesis (claim) and produces entailment, contradiction and neutral probabilities. Labels are resolved from model configuration instead of assuming class order. The [local selector](Hybrid-Retrieval-and-Evidence-Selection) ranks sentences even for a single candidate or a raw reference. Up to two distinct original sentences reach MiniLM. The customer question is never used as reference evidence.
 
 Long passages are windowed with a default 384-token window and 32-token overlap, constrained by the 512-token pair budget after accounting for the claim and special tokens. The code verifies actual pair length, rejects over-budget claims and avoids silently truncating claims. Inference batches are padded to the longest pair in the batch, with attention masks and model-dependent input names.
 
@@ -57,7 +57,9 @@ Local aggregation uses the strongest entailment and contradiction scores across 
 | Neither reaches threshold, or no evidence for an unambiguous claim | `UNSUPPORTED` |
 | Both reach threshold, unresolved ambiguity or invalid hosted verification output | `NEEDS_REVIEW` |
 
-Hosted structured verification uses its own semantic judgment, not the local probability thresholds. Local probabilities are model outputs, not calibrated guarantees of policy correctness. Evidence selection and verification can both fail.
+In the standalone example, the customized-product exclusion triggers a false contradiction against a rule about unopened products. Strong support and strong contradiction together yield `NEEDS_REVIEW`. The [regression test](https://github.com/KayvanShah1/claimlens/blob/main/tests/test_nli_integration.py) retains `SUPPORTED` as the correct label.
+
+Hosted structured verification uses its own semantic judgment. Local probabilities are model outputs, not calibrated guarantees of policy correctness. Evidence selection and verification can both fail.
 
 ## Report contract
 
